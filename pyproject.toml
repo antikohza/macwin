@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lan-kvm"
+version = "0.2.0"
+description = "Cross-platform Software KVM (macOS <-> Windows) paired with antico over Tailscale"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "pyobjc-framework-Quartz>=10.0; sys_platform == 'darwin'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+icons = [
+    "pillow>=10.0",
+]
+
+[project.scripts]
+lan-kvm = "lan_kvm.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lan_kvm*"]

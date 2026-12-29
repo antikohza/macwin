@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+*.egg-info/
+dist/
+build/
+.env
+*.psk
+*.token
+*.log
+*.pem
+*.key
+.mecawin/
+.antico/

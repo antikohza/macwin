@@ -103,7 +103,9 @@ if sys.platform == "darwin":
 elif sys.platform == "win32":
     from .os_win import WinInputInjector as InputInjector
 else:
-    raise RuntimeError(f"Unsupported platform: {sys.platform}")
+    class InputInjector:  # type: ignore[no-redef]
+        def __init__(self, *args: object, **kwargs: object) -> None:
+            raise RuntimeError(f"Unsupported platform: {sys.platform}")
 
 
 def _safe_shutdown_close(sock: socket.socket) -> None:

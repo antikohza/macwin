@@ -106,7 +106,15 @@ elif sys.platform == "win32":
     from .os_win import WinInputCapture as InputCapture
     from .os_win import get_displays, get_screen_size
 else:
-    raise RuntimeError(f"Unsupported platform: {sys.platform}")
+    class InputCapture:  # type: ignore[no-redef]
+        def __init__(self, *args: object, **kwargs: object) -> None:
+            raise RuntimeError(f"Unsupported platform: {sys.platform}")
+
+    def get_displays() -> list[tuple[float, float, float, float]]:
+        raise RuntimeError(f"Unsupported platform: {sys.platform}")
+
+    def get_screen_size() -> tuple[int, int]:
+        raise RuntimeError(f"Unsupported platform: {sys.platform}")
 
 
 def _safe_shutdown_close(sock: socket.socket) -> None:

@@ -1230,6 +1230,8 @@ class ConfigCliAnticoAndLauncherTests(unittest.TestCase):
 
             env = dict(os.environ)
             env["ANTICO_BIN"] = str(antico_bin)
+            env["HOME"] = str(tmp)
+            env["USERPROFILE"] = str(tmp)
             doc = subprocess.run(
                 [
                     sys.executable,
